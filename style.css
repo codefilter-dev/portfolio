@@ -401,9 +401,20 @@ h2 {
 
 /* ─── PRODUCT SHOWCASE ─── */
 .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.product-band { display: block; background: var(--accent); color: var(--onAccent); }
-.product-band--merge { --product-accent: #1FCB6E; --product-on-accent: #0B0B0B; background: var(--product-accent); color: var(--product-on-accent); }
-.product-band--trace { --product-accent: #7A2A8C; --product-on-accent: #FFFFFF; background: var(--product-accent); color: var(--product-on-accent); }
+.product-band { display: block; background: var(--bg); color: var(--ink); transition: background .15s; }
+.product-band:hover { background: var(--bg2); }
+.product-band + .product-band { border-left: 1px solid var(--line); }
+.product-band .eyebrow-plain { color: var(--ink3); }
+.product-band--merge { --product-accent: #1FCB6E; --product-on-accent: #0B0B0B; }
+.product-band--trace { --product-accent: #7A2A8C; --product-on-accent: #FFFFFF; }
+/* Products sit on an inverse band (like Our Process): dark in light mode, light in dark mode.
+   EasyTrace uses its light Plum on dark surfaces and its deep Plum on light ones. */
+.inverse .product-band { background: var(--ink); color: var(--bg); }
+.inverse .product-band:hover { background: color-mix(in oklab, var(--ink) 92%, var(--bg)); }
+.inverse .product-band + .product-band { border-color: var(--invLine); }
+.inverse .product-band .eyebrow-plain { color: var(--invInk2); }
+.inverse .product-band--trace { --product-accent: #D08AE0; --product-on-accent: #15131F; }
+:root[data-theme="dark"] .inverse .product-band--trace { --product-accent: #7A2A8C; --product-on-accent: #FFFFFF; }
 
 .product-inner {
   padding-top: 48px;
@@ -431,11 +442,13 @@ h2 {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 14px 18px;
-  border: 1px solid var(--product-on-accent, var(--onAccent));
+  background: var(--product-accent, var(--accent));
+  color: var(--product-on-accent, var(--onAccent));
+  border: 1px solid var(--product-accent, var(--accent));
   white-space: nowrap;
   transition: background .15s, color .15s;
 }
-.product-band:hover .product-cta { background: var(--product-on-accent, var(--onAccent)); color: var(--product-accent, var(--accent)); }
+.product-band:hover .product-cta { background: color-mix(in oklab, var(--product-accent, var(--accent)) 86%, #000); }
 
 /* ─── STACK ─── */
 .stack-row {
@@ -605,17 +618,27 @@ h2 {
 .p-overview-copy h2 { font-size: clamp(46px, 5.25vw, 77px); }
 .product-tagline { max-width: 460px; font-size: 24px; font-weight: 700; font-stretch: 88%; letter-spacing: -0.02em; line-height: 1.1; }
 
-/* EasyTrace brand: matches the EasyTrace Docs logo. */
+/* EasyTrace brand: tokens from easytrace.dev (Plum primary, status colors). */
 .easytrace-detail {
   --accent: #7A2A8C;
   --accentText: #7A2A8C;
-  --hl: rgba(122, 42, 140, 0.12);
+  --onAccent: #FFFFFF;
+  --accentHover: color-mix(in oklab, #7A2A8C 86%, #000);
+  --pass: #087247;
+  --hl: color-mix(in oklab, #7A2A8C 12%, transparent);
 }
 :root[data-theme="dark"] .easytrace-detail {
   --accent: #D08AE0;
   --accentText: #D08AE0;
-  --hl: rgba(208, 138, 224, 0.16);
+  --onAccent: #15131F;
+  --accentHover: color-mix(in oklab, #D08AE0 86%, #FFF);
+  --pass: #23E595;
+  --hl: color-mix(in oklab, #D08AE0 16%, transparent);
 }
+.easytrace-detail .btn-solid { background: var(--accent); color: var(--onAccent); }
+.easytrace-detail .btn-solid:hover { background: var(--accentHover); color: var(--onAccent); }
+.easytrace-detail .btn-outline:hover { background: var(--hl); }
+.easytrace-detail .review-status { background: var(--pass); color: var(--panel); }
 
 .review { flex: 1.6 1 520px; min-width: 0; border: 1px solid var(--line2); background: var(--panel); }
 .review-bar {
@@ -665,6 +688,7 @@ h2 {
   .sticky { position: static; }
   .qa, .qa + .qa { padding-left: 0; padding-right: 0; }
   .product-grid { grid-template-columns: 1fr; }
+  .product-band + .product-band { border-left: 0; border-top: 1px solid var(--line); }
 }
 
 @media (max-width: 600px) {
